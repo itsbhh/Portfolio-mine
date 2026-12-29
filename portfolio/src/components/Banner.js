@@ -1,8 +1,12 @@
 import { useState, useEffect } from "react";
-import { Container, Row, Col, Modal, Button } from "react-bootstrap";
-import headerImg from "../assets/img/header-img.svg";
-import { FaLinkedin, FaGithub, FaLaptopCode, FaEnvelope } from "react-icons/fa";
-import { ArrowRightCircle } from "react-bootstrap-icons";
+import { Container, Row, Col, Modal } from "react-bootstrap";
+import {
+  FaLinkedin,
+  FaGithub,
+  FaLaptopCode,
+  FaEnvelope,
+} from "react-icons/fa";
+import { ArrowRightCircle, BriefcaseFill } from "react-bootstrap-icons";
 import "animate.css";
 import TrackVisibility from "react-on-screen";
 import aboutImg from "../assets/img/meee.jpg";
@@ -13,23 +17,26 @@ export const Banner = () => {
   const [text, setText] = useState("");
   const [delta, setDelta] = useState(300 - Math.random() * 100);
   const [showModal, setShowModal] = useState(false);
+
   const toRotate = [
-    "Web Developer",
+    "Aspiring Product Manager",
+    "Product & UX Researcher",
     "Product Manager Intern",
     "Product Thinker",
     "Web Designer",
     "UI/UX Designer",
-    "AI & ML Learner",
   ];
+
   const period = 2000;
 
   const handleShow = () => setShowModal(true);
   const handleClose = () => setShowModal(false);
 
   const tick = () => {
-    let i = loopNum % toRotate.length;
-    let fullText = toRotate[i];
-    let updatedText = isDeleting
+    const i = loopNum % toRotate.length;
+    const fullText = toRotate[i];
+
+    const updatedText = isDeleting
       ? fullText.substring(0, text.length - 1)
       : fullText.substring(0, text.length + 1);
 
@@ -44,169 +51,397 @@ export const Banner = () => {
       setDelta(period);
     } else if (isDeleting && updatedText === "") {
       setIsDeleting(false);
-      setLoopNum(loopNum + 1);
+      setLoopNum((prev) => prev + 1);
       setDelta(500);
     }
   };
 
   useEffect(() => {
-    let ticker = setInterval(() => {
+    const ticker = setInterval(() => {
       tick();
     }, delta);
 
     return () => {
       clearInterval(ticker);
     };
-  }, [text]);
+  }, [text, delta, isDeleting, loopNum]);
 
   return (
     <section className="banner" id="home">
       <Container>
+
+        {/* ================= HERO ================= */}
+
         <Row className="align-items-center">
+
           <Col xs={12} md={6} xl={7}>
             <TrackVisibility>
               {({ isVisible }) => (
                 <div
                   className={
-                    isVisible ? "animate__animated animate__fadeIn" : ""
+                    isVisible
+                      ? "animate__animated animate__fadeIn"
+                      : ""
                   }
                 >
+
                   <h1>
-                    {`Hi! I'm Bhawna Anand`} <br></br>
+                    Hi! I'm Bhawna Anand
+                    <br />
+
                     <span
                       className="txt-rotate"
-                      dataPeriod="1000"
-                      data-rotate='["Web Developer","Product Manager Intern", "Product Thinker", "Web Designer", "UI/UX Designer" ,"AI & ML Learner"]'
+                      data-period="1000"
+                      data-rotate='[
+                        "Aspiring Product Manager",
+                        "Product & UX Researcher",
+                        "Product Manager Intern",
+                        "Product Thinker",
+                        "Web Designer",
+                        "UI/UX Designer"
+                      ]'
                     >
                       <span className="wrap">{text}</span>
                     </span>
                   </h1>
+
+
                   <p>
-                    I’m a product-driven technology enthusiast passionate about
-                    building user-centric digital experiences. With experience
-                    in product case studies, full-stack development (MERN),
-                    UI/UX and AI & ML, I enjoy understanding user needs,
-                    defining problems, ideating solutions, and working
-                    cross-functionally to bring impactful products to life.
-                  </p>
-                  <button className="resume-button">
-                    <a
-                      href="https://docs.google.com/document/d/15M5WHqijnv17va9Xavrvp3fwLXaZFCyWIPEqpjS353o/edit?usp=sharing"
-                      download="Bhawna_Resume"
+                    I started out writing MERN code, shipping full-stack
+                    apps, debugging at 2am, and learning what "done"
+                    actually means. Somewhere along the way, I became more
+                    interested in{" "}
+                    <em
+                      style={{
+                        fontStyle: "normal",
+                        color: "#6A2153",
+                        fontWeight: 700,
+                      }}
                     >
-                      View My Resume
+                      why
+                    </em>{" "}
+                    we were building a feature than how to build it. That
+                    curiosity took me into Product Management, where I now
+                    research problems, write PRDs, and turn ambiguity into
+                    a shipped roadmap with the engineering instincts of
+                    someone who's actually written the code.
+                  </p>
+
+
+                  {/* ================= ACTION BUTTONS ================= */}
+
+                  <div className="banner-actions">
+
+                    <button className="resume-button">
+                      <a
+                        href="https://docs.google.com/document/d/15M5WHqijnv17va9Xavrvp3fwLXaZFCyWIPEqpjS353o/edit?usp=sharing"
+                        download="Bhawna_Resume"
+                      >
+                        View My Resume
+                      </a>
+                    </button>
+
+
+                    <a
+                      href="#freelance"
+                      className="hire-me-button"
+                    >
+                      <BriefcaseFill size={16} />
+                      Hire Me
                     </a>
-                  </button>
-                  <button onClick={handleShow}>
-                    Let’s Connect <ArrowRightCircle size={25} />
-                  </button>
+
+
+                    <button onClick={handleShow}>
+                      Let's Connect
+                      <ArrowRightCircle size={25} />
+                    </button>
+
+                  </div>
+
                 </div>
               )}
             </TrackVisibility>
           </Col>
-          <Col xs={12} md={6} xl={5}>
-            <TrackVisibility>
-              {({ isVisible }) => (
-                <div
-                  className={
-                    isVisible ? "animate__animated animate__zoomIn" : ""
-                  }
-                >
-                  <img src={headerImg} alt="Header Img" />
-                </div>
-              )}
-            </TrackVisibility>
+
+
+          {/* ================= PROFILE IMAGE ================= */}
+
+          <Col
+            xs={12}
+            md={6}
+            xl={5}
+            className="d-flex justify-content-center"
+          >
+            <img
+              src={aboutImg}
+              alt="Bhawna Anand"
+              className="banner-img"
+            />
           </Col>
+
         </Row>
 
-        {/* About Me Section */}
+
+        {/* ================= ABOUT ME ================= */}
+
         <section id="about" className="about-me">
+
           <Row>
-            <Col xs={12} md={6}>
-              <img src={aboutImg} className="about-img" />
-            </Col>
-            <Col xs={12} md={6}>
-              <h2>About Me</h2>
-              <p>
-                I am a final-year B.Tech CSE (AI & ML) student with over 1.5
-                years of experience building digital products, full-stack
-                applications, and crafting user-centric solutions. Along with
-                strong technical skills in MERN, AI & ML, I actively explore
-                Product Management through case studies, user research, and
-                feature planning. I enjoy turning problems into simple,
-                meaningful product experiences. Here’s a brief overview of my
-                journey:
-              </p>
-              <ul>
-                <li>
-                  <strong>Years of Experience : </strong> 1.5 Year
-                </li>
-                <li>
-                  <strong>Current Focus : </strong> Product Management, AI & ML
-                </li>
-                <li>
-                  <strong>Notable Projects :</strong>{" "}
-                  <a className="sky" href="https://avia-ai.vercel.app/">
-                    EduWizard + Avia AI
+            <Col xs={12}>
+
+              <div className="about-copy">
+
+                <h2>About Me</h2>
+
+                <p>
+                  I'm a Computer Science Engineering graduate with
+                  specialization in AI &amp; ML, currently pursuing my
+                  Master's in Computer Science and Engineering. My journey
+                  began with software engineering, where I worked on MERN
+                  development, defense-tech microservices, and AI/ML
+                  projects, giving me a strong technical foundation.
+                  Most recently, as a Founder's Office Intern at a
+                  travel-tech startup, I worked on competitor research,
+                  PRDs, user flows, feature discovery, and roadmap
+                  planning, collaborating closely with engineering to
+                  build products that balance user needs with technical
+                  feasibility.
+                </p>
+
+
+                {/* ================= ABOUT INFO ================= */}
+
+                <div className="about-info-grid">
+
+
+                  {/* Currently */}
+
+                  <div className="about-info-card">
+
+                    <span className="about-info-label">
+                      Work Experience
+                    </span>
+
+                    <span className="about-info-value">
+                      Founder's Office Intern (Strategy &amp; Execution),
+                      Orbitra Technologies (Trrip)
+                    </span>
+
+                  </div>
+
+
+                  {/* Education */}
+
+                  <div className="about-info-card">
+
+                    <span className="about-info-label">
+                      Education
+                    </span>
+
+                    <span className="about-info-value">
+
+                      M.Tech, Computer Science Engineering
+                      <br />
+
+                      Sarala Birla University
+                      (2026 – Present)
+
+                      <br />
+            
+
+                    </span>
+
+                  </div>
+
+
+                  {/* Languages */}
+
+                  <div className="about-info-card">
+
+                    <span className="about-info-label">
+                      Languages
+                    </span>
+
+                    <span className="about-info-value">
+                      English &amp; Hindi (Fluent), Korean
+                      (Elementary), French (Beginner)
+                    </span>
+
+                  </div>
+
+
+                  {/* Notable Project */}
+
+                  <div className="about-info-card">
+
+                    <span className="about-info-label">
+                      Notable Project
+                    </span>
+
+                    <span className="about-info-value">
+
+                      <a
+                        className="sky"
+                        href="https://avia-ai.vercel.app/"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        EduWizard + Avia AI
+                      </a>
+
+                    </span>
+
+                    <span className="about-info-sub">
+                      AI-powered learning &amp; career platform.
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                {/* ================= LINKEDIN ================= */}
+
+                <div className="linkedin-card-wrapper">
+
+                  <a
+                    href="https://www.linkedin.com/in/bhawnaanand/details/recommendations/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="linkedin-card"
+                  >
+
+                    <div>
+
+                      <h4>
+                        What People Say About Me
+                      </h4>
+
+                      <p>
+                        Read recommendations from colleagues, mentors,
+                        and leaders I've collaborated with across
+                        product, engineering, and research.
+                      </p>
+
+                    </div>
+
+                    <FaLinkedin className="linkedin-icon" />
+
                   </a>
-                </li>
-              </ul>
+
+                </div>
+
+              </div>
+
             </Col>
           </Row>
+
         </section>
 
-        {/* Modal for "Let's Connect" */}
-        <Modal show={showModal} onHide={handleClose} centered>
+
+        {/* ================= LET'S CONNECT MODAL ================= */}
+
+        <Modal
+          show={showModal}
+          onHide={handleClose}
+          centered
+        >
+
           <div className="model">
+
             <Modal.Header closeButton>
-              <Modal.Title>Let's Connect</Modal.Title>
+
+              <Modal.Title>
+                Let's Connect
+              </Modal.Title>
+
             </Modal.Header>
+
+
             <Modal.Body
               style={{
-                background: "linear-gradient(27deg, #fcfcfcbb, #955ba3)",
+                background:
+                  "linear-gradient(27deg, #fcfcfcbb, #955ba3)",
                 color: "black",
               }}
             >
+
               <div className="social-links">
+
+
+                {/* Email */}
+
                 <div className="social-link">
+
                   <a
                     href="mailto:anandbhawna40@gmail.com"
-                    style={{ textDecoration: "none", color: "inherit" }}
+                    style={{
+                      textDecoration: "none",
+                      color: "inherit",
+                    }}
                   >
-                    anandbhawna40@gmail.com <FaEnvelope size={20} />
+                    anandbhawna40@gmail.com
+                    <FaEnvelope size={20} />
                   </a>
+
                 </div>
+
+
+                {/* LinkedIn */}
+
                 <div className="social-link">
+
                   <a
                     href="https://www.linkedin.com/in/bhawnaanand"
                     target="_blank"
                     rel="noreferrer"
                   >
-                    LinkedIn <FaLinkedin size={20} />
+                    LinkedIn
+                    <FaLinkedin size={20} />
                   </a>
+
                 </div>
+
+
+                {/* GitHub */}
+
                 <div className="social-link">
+
                   <a
                     href="https://github.com/itsbhh"
                     target="_blank"
                     rel="noreferrer"
                   >
-                    GitHub <FaGithub size={20} />
+                    GitHub
+                    <FaGithub size={20} />
                   </a>
+
                 </div>
+
+
+                {/* LeetCode */}
+
                 <div className="social-link">
+
                   <a
                     href="https://leetcode.com/itsbhh"
                     target="_blank"
                     rel="noreferrer"
                   >
-                    LeetCode <FaLaptopCode size={20} />
+                    LeetCode
+                    <FaLaptopCode size={20} />
                   </a>
+
                 </div>
+
               </div>
+
             </Modal.Body>
+
           </div>
+
         </Modal>
+
       </Container>
     </section>
   );
