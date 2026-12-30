@@ -104,6 +104,31 @@ export const Contact = () => {
                       name="_subject"
                       value="New Contact Form Submission"
                     />
+
+
+<input
+  type="hidden"
+  name="_captcha"
+  value="false"
+/>
+
+<input
+  type="hidden"
+  name="_template"
+  value="table"
+/>
+
+<input
+  type="hidden"
+  name="_autoresponse"
+  value="Thank you for contacting me! I have received your message and will get back to you soon."
+/>
+
+<input
+  type="hidden"
+  name="_next"
+  value="https://bhawnaanand-portfolio.netlify.app/"
+/>
                   </form>
                 </div>
               )}
@@ -114,11 +139,11 @@ export const Contact = () => {
 
       {/* Modal for Success */}
       <Modal show={showModal} onHide={handleModalClose}>
-        <Modal.Header closeButton>
-          <Modal.Title>Thank You!</Modal.Title>
+        <Modal.Header >
+          <Modal.Title>Thank You !</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <p>Your message has been sent successfully. I will get back to you soon!</p>
+          <p>Your message has been sent successfully. I will get back to you soon !</p>
         </Modal.Body>
         <Modal.Footer>
           <button onClick={handleModalClose}>Close</button>
