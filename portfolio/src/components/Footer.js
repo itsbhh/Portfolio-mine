@@ -19,7 +19,7 @@ export const Footer = () => {
                 <FaGithub size={20} className="icon" />
               </a>
             </div>
-            <p className="mt-3">@itsbhh © 2025. All Rights Reserved</p>
+            <p className="mt-3">@itsbhh © 2026. All Rights Reserved</p>
           </Col>
         </Row>
       </Container>
